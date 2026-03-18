@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise for Harini 💖</title>
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: #fff;
+        flex-direction: column;
+        background: linear-gradient(120deg, #fbc2eb, #a6c1ee);
+        transition: background 0.5s;
+        overflow: hidden;
+    }
+    .page {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+        width: 100%;
+        height: 100%;
+        position: relative;
+    }
+    .page.active { display: flex; }
+    h1 { font-size: 2.5em; margin-bottom: 20px; }
+    p { font-size: 1.5em; margin-bottom: 20px; }
+    img, video { max-width: 90%; border-radius: 15px; margin-bottom: 20px; }
+    button {
+        padding: 12px 25px;
+        font-size: 1.2em;
+        border: none;
+        border-radius: 10px;
+        background-color: #ff6f91;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+    button:hover { background-color: #ff4c61; }
+
+    /* Floating hearts & flowers animation */
+    .floating {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        overflow: hidden;
+    }
+    .floating span {
+        position: absolute;
+        font-size: 1.5em;
+        animation: floatUp linear infinite;
+        opacity: 0.8;
+    }
+    .floating span.heart { color: #ff4c61; }
+    .floating span.flower { color: #ffb6c1; }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh) rotate(0deg); left: calc(10% + 80% * var(--i)); opacity: 0; }
+        10% { opacity: 1; }
+        100% { transform: translateY(-20vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Random positions and durations */
+    .floating span:nth-child(1) { --i:0.1; animation-duration: 8s; animation-delay: 0s;}
+    .floating span:nth-child(2) { --i:0.3; animation-duration: 10s; animation-delay: 1s;}
+    .floating span:nth-child(3) { --i:0.5; animation-duration: 12s; animation-delay: 2s;}
+    .floating span:nth-child(4) { --i:0.7; animation-duration: 9s; animation-delay: 0.5s;}
+    .floating span:nth-child(5) { --i:0.2; animation-duration: 11s; animation-delay: 1.5s;}
+    .floating span:nth-child(6) { --i:0.6; animation-duration: 13s; animation-delay: 2.5s;}
+</style>
+</head>
+<body>
+
+<!-- Page 1 -->
+<div class="page active" id="page1">
+    <h1>Hi Harini.. 💖</h1>
+    <button onclick="nextPage(2)">Next</button>
+</div>
+
+<!-- Page 2 (Hearts) -->
+<div class="page" id="page2">
+    <p>Just want to remind you something 💖😄</p>
+    <div class="floating">
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+    </div>
+    <button onclick="nextPage(3)">Next</button>
+</div>
+
+<!-- Page 3 (Flowers) -->
+<div class="page" id="page3">
+    <p>You are Amazing 💌 </p>
+    <img src="pic 1.jpeg" alt="Encouragement Image">
+    <div class="floating">
+        <span class="flower">🌸</span>
+        <span class="flower">🌺</span>
+    </div>
+    <button onclick="nextPage(5)">Next</button> <!-- skip to page5 -->
+</div>
+
+<!-- Page 5 (Flowers) -->
+<div class="page" id="page5">
+    <p>You are Brave and Strong 🫶</p>
+    <img src="brave.jpg" alt="Encouragement Image">
+    <div class="floating">
+        <span class="flower">🌸</span>
+        <span class="flower">🌺</span>
+    </div>
+    <button onclick="nextPage(6)">Next</button>
+</div>
+
+<!-- Page 6 (Hearts) -->
+<div class="page" id="page6">
+    <p>You are Beautiful 💞</p>
+    <img src="pic 2.jpeg" alt="Smiling Image">
+    <div class="floating">
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+    </div>
+    <button onclick="nextPage(4)">Next</button> <!-- now goes to page4 -->
+</div>
+
+<!-- Page 4 (Hearts) MOVED HERE -->
+<div class="page" id="page4">
+    <p>No matter what don't let others ruin your happiness 🤗</p>
+    <img src="WhatsApp Image 2026-03-18 at 10.15.03 PM.jpeg" alt="Encouragement Image">
+    <div class="floating">
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+    </div>
+    <button onclick="nextPage(7)">Next</button> <!-- now goes to page7 -->
+</div>
+
+<!-- Page 7 (Last Image with Hearts & Flowers) -->
+<div class="page" id="page7">
+    <p>You are not alone don't worry about anything…Smile, everything will be alright 🫂❤️</p>
+    <img src="last.jpg" alt="Loved Image">
+    <div class="floating">
+        <span class="heart">❤️</span>
+        <span class="heart">💖</span>
+        <span class="flower">🌸</span>
+        <span class="flower">🌼</span>
+    </div>
+    <button onclick="nextPage(8)">Next</button>
+</div>
+
+<!-- Page 8 (Video) -->
+<div class="page" id="page8">
+    <video controls>
+        <source src="pretty.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+</div>
+
+<script>
+function nextPage(pageNumber) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    const next = document.getElementById('page' + pageNumber);
+    if(next) next.classList.add('active');
+
+    // Autoplay video with sound on page 8
+    if(pageNumber === 8) {
+        const video = next.querySelector('video');
+        if(video) {
+            video.play().catch(e => console.log('Autoplay failed:', e));
+        }
+    }
+}
+</script>
+
+</body>
+</html>
